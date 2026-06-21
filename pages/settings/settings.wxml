@@ -1,0 +1,28 @@
+<view class="page settings-page">
+  <view class="panel">
+    <text class="section-title">🛡️ 隐私说明</text>
+    <view class="privacy-block">
+      <text class="privacy-title">📍 本地优先</text>
+      <text class="privacy">查询结果默认保存在本地缓存；用户主动保存的记录仅保留脱敏号码、金额和日期，不保存明文发票号码、完整手机号或完整姓名。</text>
+    </view>
+    <view class="privacy-block">
+      <text class="privacy-title">🧩 少填信息</text>
+      <text class="privacy">查询功能不要求填写手机号、个人身份信息或微信资料授权。部分地区需要辅助核对时，仅填写手机号前三位、后四位或姓名首字。</text>
+    </view>
+    <view class="privacy-block">
+      <text class="privacy-title">📷 不传原图</text>
+      <text class="privacy">扫码仅读取二维码文本并在本地提取号码；不上传完整发票照片。查询时仅使用必要号码做临时匹配，服务端日志会脱敏处理。</text>
+    </view>
+    <view class="privacy-block">
+      <text class="privacy-title">🔔 提醒订阅</text>
+      <text class="privacy">用户主动开启开奖提醒后，仅保存所选地区、期次和发送微信服务通知所需的必要标识；可通过微信通知授权管理关闭。</text>
+    </view>
+    <button class="btn-line clear-btn" bindtap="clearLocal">🧹 清除本地缓存</button>
+  </view>
+
+  <view class="disclaimer">
+    <text class="notice-title">📌 重要提醒</text>
+    <text class="notice-text">{{disclaimerText}}</text>
+  </view>
+  <view class="data-note">📚 {{dataSourceNote}}</view>
+</view>

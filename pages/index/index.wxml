@@ -1,0 +1,211 @@
+<view class="page home-page">
+  <view class="home-hero">
+    <text class="hero-kicker">票奖小助手</text>
+    <text class="home-title">轻松查有奖发票</text>
+    <text class="home-sub">选择地区和期次，输入发票号码即可。</text>
+  </view>
+
+  <view class="section panel query-panel">
+    <view class="query-topline">
+      <view class="query-title-block">
+        <text class="section-title">{{queryPanelTitle}}</text>
+        <text class="section-sub">{{queryPanelSub}}</text>
+      </view>
+      <text class="query-safe-badge">{{querySafeBadge}}</text>
+    </view>
+
+    <view class="query-region-strip">
+      <view class="{{selectedRegionClass}}" bindtap="goRegions">
+        <text class="picker-label">地区</text>
+        <view class="picker-line">
+          <text class="picker-value">{{selectedRegionName}}</text>
+          <text class="picker-action">{{selectedRegionAction}}</text>
+        </view>
+        <text class="picker-hint">{{selectedRegionHint}}</text>
+      </view>
+
+      <picker
+        mode="selector"
+        range="{{periodPickerRange}}"
+        value="{{periodIndex}}"
+        disabled="{{periodPickerDisabled}}"
+        bindchange="onPeriodChange"
+      >
+        <view class="{{periodPickerClass}}">
+          <text class="period-label">期次</text>
+          <text class="period-name">{{selectedPeriodText}}</text>
+          <text class="period-hint">{{selectedPeriodHint}}</text>
+          <text class="period-action">切换</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{showSubscribeCard}}" class="subscribe-strip">
+      <view class="subscribe-copy">
+        <text class="subscribe-title">{{subscribeTitle}}</text>
+        <text class="subscribe-hint">{{subscribeHint}}</text>
+      </view>
+      <button class="subscribe-btn" loading="{{subscribeLoading}}" bindtap="onSubscribeCurrentPeriod">{{subscribeButtonText}}</button>
+    </view>
+
+    <view class="{{cityQueryClass}}">
+      <block wx:if="{{showLinkQuery}}">
+        <view class="link-query-body">
+          <view class="link-hero-card">
+            <text class="link-hero-title">{{linkQueryTitle}}</text>
+            <text class="link-hero-sub">{{linkQuerySupportText}}</text>
+          </view>
+
+          <view class="link-notice">
+            <text class="link-notice-icon">🔗</text>
+            <text class="link-notice-title">{{linkNoticeTitle}}</text>
+            <text class="link-notice-desc">{{linkNoticeDesc}}</text>
+          </view>
+
+          <view class="link-period-card">
+            <view class="link-period-row">
+              <text class="link-period-icon">🗓️</text>
+              <text class="link-period-label">发票上传：</text>
+              <text class="link-period-value">{{linkPeriodDateText}}</text>
+            </view>
+            <view class="link-period-row">
+              <text class="link-period-icon">🎯</text>
+              <text class="link-period-label">开奖日期：</text>
+              <text class="link-period-value">{{linkDrawDateText}}</text>
+            </view>
+          </view>
+
+          <button class="link-copy-btn" bindtap="copyLinkQueryUrl">{{linkCopyText}}</button>
+          <text class="link-helper">{{linkHelperText}}</text>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="query-prompt-row">
+          <text class="query-prompt">输入号码即可查询</text>
+          <view wx:if="{{showInvoiceQuery}}" class="scan-actions">
+            <button class="scan-btn" bindtap="onScan">扫码录入</button>
+            <button class="scan-btn soft" bindtap="onScanPhoto">相册识别</button>
+          </view>
+        </view>
+
+        <view wx:if="{{showInvoiceQuery}}" class="invoice-query-body">
+          <textarea
+            class="{{invoiceTextareaClass}}"
+            placeholder="{{invoicePlaceholder}}"
+            value="{{form.invoice_number}}"
+            data-key="invoice_number"
+            auto-height="true"
+            maxlength="-1"
+            bindinput="onInput"
+          ></textarea>
+          <text class="{{invoiceInputHintClass}}">{{invoiceInputHint}}</text>
+        </view>
+
+        <view wx:if="{{showPhoneQuery}}" class="phone-query-body">
+          <view class="phone-row">
+            <view class="phone-field">
+              <text class="phone-label">{{phonePrefixLabel}}</text>
+              <input class="input phone-input" type="number" placeholder="必填" maxlength="{{phonePrefixLength}}" value="{{form.phone_prefix3}}" data-key="phone_prefix3" bindinput="onInput" bindblur="onInput" bindconfirm="onInput" />
+            </view>
+            <view class="phone-field">
+              <text class="phone-label">{{phoneSuffixLabel}}</text>
+              <input class="input phone-input" type="number" placeholder="必填" maxlength="{{phoneSuffixLength}}" value="{{form.phone_suffix4}}" data-key="phone_suffix4" bindinput="onInput" bindblur="onInput" bindconfirm="onInput" />
+            </view>
+          </view>
+          <view class="phone-field single">
+            <text class="phone-label">姓名首字</text>
+            <input class="input phone-input" placeholder="如：李，也可输完整姓名" maxlength="-1" value="{{form.name_initial}}" bindinput="onNameInitialInput" bindblur="onNameInitialInput" bindconfirm="onNameInitialInput" />
+          </view>
+          <text class="assist-note">手机号只填片段；姓名会自动取第一个字用于核对。</text>
+        </view>
+      </block>
+    </view>
+
+    <button wx:if="{{!showLinkQuery}}" class="btn-primary submit" loading="{{loading}}" bindtap="onQuery">{{submitText}}</button>
+  </view>
+
+  <view class="section panel scheduled-panel">
+    <view class="scheduled-head">
+      <view class="scheduled-title-block">
+        <view class="scheduled-title-row">
+          <text class="section-title">📅 定期开奖城市</text>
+          <text class="remaining-pill">{{scheduledRemainingText}}</text>
+        </view>
+        <text class="section-sub">{{scheduledTotalText}}</text>
+      </view>
+    </view>
+
+    <view class="scheduled-tabs">
+      <view class="{{scheduledUpcomingTabClass}}" data-tab="upcoming" bindtap="switchScheduledTab">
+        <text class="scheduled-tab-title">即将开奖</text>
+        <text class="scheduled-tab-sub">{{scheduledUpcomingCountText}}</text>
+      </view>
+      <view class="{{scheduledDrawnTabClass}}" data-tab="drawn" bindtap="switchScheduledTab">
+        <text class="scheduled-tab-title">已开奖</text>
+        <text class="scheduled-tab-sub">{{scheduledDrawnCountText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{scheduledLoading}}" class="scheduled-empty">正在整理城市期次，请稍候</view>
+    <view wx:if="{{scheduledShowEmpty}}" class="scheduled-empty">{{scheduledEmptyText}}</view>
+
+    <view wx:if="{{scheduledShowList}}" class="scheduled-list">
+      <view
+        wx:for="{{scheduledCurrentGroups}}"
+        wx:for-item="group"
+        wx:key="key"
+        class="{{group.groupClass}}"
+      >
+        <view class="{{group.headClass}}" data-key="{{group.key}}" bindtap="toggleScheduledGroup">
+          <view>
+            <text class="scheduled-group-title">{{group.title}}</text>
+            <text class="scheduled-group-sub">{{group.countText}}</text>
+          </view>
+          <view class="scheduled-group-toggle">
+            <text class="scheduled-toggle-text">{{group.toggleText}}</text>
+            <text class="scheduled-toggle-icon">{{group.toggleIcon}}</text>
+          </view>
+        </view>
+        <view wx:if="{{group.expanded}}" class="scheduled-group-body">
+          <view
+            wx:for="{{group.items}}"
+            wx:for-item="item"
+            wx:key="period"
+            class="scheduled-item"
+            data-code="{{item.region_code}}"
+            data-period="{{item.period}}"
+            bindtap="chooseScheduledCity"
+          >
+            <view class="scheduled-city-main">
+              <view class="scheduled-city-line">
+                <text class="scheduled-city-name">{{item.region_name}}</text>
+                <text wx:if="{{item.remaining_text}}" class="scheduled-remaining-badge">{{item.remaining_text}}</text>
+                <text class="{{item.status_class}}">{{item.status_text}}</text>
+              </view>
+              <text class="scheduled-period">{{item.period_name}}｜{{item.draw_date_text}}</text>
+              <text class="scheduled-range">{{item.date_range_text}}　{{item.mode_text}}</text>
+            </view>
+            <button
+              class="scheduled-action"
+              data-code="{{item.region_code}}"
+              data-period="{{item.period}}"
+              catchtap="onScheduledAction"
+            >{{item.action_text}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section row">
+    <button class="btn-line grow" bindtap="goProfile">记录与台账</button>
+    <button class="btn-plain grow" bindtap="goSettings">隐私说明</button>
+  </view>
+
+  <view class="disclaimer">
+    <text class="notice-title">📌 重要提醒</text>
+    <text class="notice-text">{{disclaimerText}}</text>
+  </view>
+  <view class="data-note">📚 {{dataSourceNote}}</view>
+</view>

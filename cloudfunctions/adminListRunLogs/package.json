@@ -1,0 +1,9 @@
+{
+  "name": "adminListRunLogs",
+  "version": "1.0.0",
+  "description": "后台列出自动任务日志",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

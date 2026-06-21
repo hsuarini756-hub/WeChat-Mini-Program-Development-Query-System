@@ -1,0 +1,9 @@
+{
+  "name": "detectNoticeType",
+  "version": "1.0.0",
+  "description": "识别公告类型（开奖/补充/作废/其它）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

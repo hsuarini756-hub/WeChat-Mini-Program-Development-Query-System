@@ -1,0 +1,2 @@
+region_code,period,period_name,start_date,end_date,draw_date,claim_deadline,status,source_url,source_hash,result_count,import_batch_id,created_by,reviewed_by
+440300,2026-01,2026 年第 1 期,2026-01-01,2026-01-31,2026-02-15,2026-04-30,imported,https://shenzhen.chinatax.gov.cn/notice/2026-01.html,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,2,5f4dcc3b-1a2b-4c5d-8e9f-0a1b2c3d4e5f,admin:ovWx1aBcDeFgHiJk,

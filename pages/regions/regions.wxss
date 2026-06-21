@@ -1,0 +1,255 @@
+.regions-page {
+  padding-top: 22rpx;
+}
+
+.region-hero {
+  padding: 28rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #2f80ed 0%, #58a6ff 100%);
+  box-shadow: 0 18rpx 36rpx rgba(47, 128, 237, 0.18);
+}
+
+.hero-kicker,
+.region-title {
+  display: block;
+  color: #fff;
+}
+
+.hero-kicker {
+  font-size: 24rpx;
+  opacity: 0.88;
+}
+
+.region-title {
+  margin-top: 8rpx;
+  font-size: 40rpx;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 26rpx;
+  min-height: 82rpx;
+  padding: 0 18rpx;
+  border-radius: 14rpx;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.search-mark {
+  width: 38rpx;
+  color: #2f80ed;
+  font-size: 34rpx;
+  line-height: 1;
+  text-align: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 82rpx;
+  color: #111827;
+  font-size: 29rpx;
+}
+
+.clear-search {
+  flex: none;
+  margin: 0;
+  padding: 0 18rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  border-radius: 12rpx;
+  background: #eef5ff;
+  color: #2f80ed;
+  font-size: 23rpx;
+}
+
+.region-group {
+  margin-bottom: 18rpx;
+}
+
+.region-card,
+.region-group-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  box-sizing: border-box;
+  min-height: 132rpx;
+  padding: 24rpx 24rpx;
+  border: 1rpx solid #e6edf7;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.05);
+}
+
+.region-group-card {
+  min-height: 116rpx;
+  background: #f8fbff;
+  border-color: #dbeafe;
+  box-shadow: none;
+}
+
+.region-card.selected {
+  border-color: #2f80ed;
+  background: #f4f9ff;
+}
+
+.region-card.compact {
+  min-height: 112rpx;
+  margin-top: 12rpx;
+  padding: 20rpx 22rpx;
+}
+
+.region-card.compact .region-name {
+  font-size: 30rpx;
+}
+
+.all-city-section {
+  margin-top: 26rpx;
+}
+
+.region-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.region-name {
+  display: block;
+  color: #101828;
+  font-size: 33rpx;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+.region-sub {
+  display: block;
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 25rpx;
+  line-height: 1.35;
+}
+
+.rule-link,
+.child-rule-link,
+.mode-note,
+.child-mode-note,
+.status-pill {
+  display: block;
+  line-height: 1.4;
+}
+
+.mode-note {
+  margin-top: 12rpx;
+  color: #667085;
+  font-size: 23rpx;
+}
+
+.status-pill {
+  width: fit-content;
+  margin-top: 10rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.status-pill.ready {
+  background: #edf7f0;
+  color: #287a3e;
+}
+
+.status-pill.pending {
+  background: #fff7e6;
+  color: #9a6400;
+}
+
+.child-mode-note {
+  margin-top: 7rpx;
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.rule-link {
+  margin-top: 6rpx;
+  color: #2f80ed;
+  font-size: 23rpx;
+}
+
+.child-rule-link {
+  margin-top: 7rpx;
+  color: #2f80ed;
+  font-size: 22rpx;
+}
+
+.toggle-btn {
+  flex: none;
+  margin: 0;
+  padding: 0 24rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  border-radius: 14rpx;
+  background: #eef5ff;
+  color: #2f80ed;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.select-pill {
+  flex: none;
+  min-width: 86rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eef5ff;
+  color: #2f80ed;
+  font-size: 23rpx;
+  line-height: 1;
+  text-align: center;
+}
+
+.select-pill.soft {
+  background: #f4f7fb;
+}
+
+.child-list {
+  margin: 12rpx 0 0;
+}
+
+.child-region {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 12rpx;
+  padding: 22rpx;
+  border: 1rpx solid #edf2f7;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 24rpx rgba(15, 23, 42, 0.04);
+}
+
+.child-region.selected {
+  background: #f4f9ff;
+}
+
+.child-name {
+  display: block;
+  color: #111827;
+  font-size: 29rpx;
+  font-weight: 650;
+}
+
+.child-sub {
+  display: block;
+  margin-top: 6rpx;
+  color: #7b8794;
+  font-size: 23rpx;
+}
+
+.empty-state {
+  color: #667085;
+  font-size: 26rpx;
+  line-height: 1.6;
+  text-align: center;
+}

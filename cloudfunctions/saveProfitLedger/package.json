@@ -1,0 +1,9 @@
+{
+  "name": "saveProfitLedger",
+  "version": "1.0.0",
+  "description": "用户保存花销中奖利润台账",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

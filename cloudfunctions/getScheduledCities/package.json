@@ -1,0 +1,9 @@
+{
+  "name": "getScheduledCities",
+  "version": "1.0.0",
+  "description": "获取定期开奖城市概览",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

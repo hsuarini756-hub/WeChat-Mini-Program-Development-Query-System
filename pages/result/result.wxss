@@ -1,0 +1,227 @@
+.result-page {
+  padding-top: 24rpx;
+}
+
+.result-panel {
+  overflow: hidden;
+  text-align: left;
+}
+
+.result-panel.win {
+  border-color: #f1d69a;
+  background: #fffaf0;
+}
+
+.result-top {
+  position: relative;
+  padding-right: 84rpx;
+}
+
+.result-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 16rpx;
+  background: #eaf3ff;
+  font-size: 34rpx;
+}
+
+.result-panel.win .result-badge {
+  background: #fff1c2;
+}
+
+.result-title {
+  display: block;
+  color: #101828;
+  font-size: 40rpx;
+  line-height: 1.25;
+  font-weight: 820;
+}
+
+.result-msg {
+  display: block;
+  margin-top: 14rpx;
+  color: #475467;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.amount-card {
+  margin-top: 28rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #f3f8ff;
+}
+
+.result-panel.win .amount-card {
+  background: #fff4d6;
+}
+
+.amount-label,
+.amount-value,
+.detail-heading,
+.field-label,
+.field-value {
+  display: block;
+}
+
+.amount-label {
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.35;
+}
+
+.amount-value {
+  margin-top: 10rpx;
+  color: #101828;
+  font-size: 46rpx;
+  line-height: 1.15;
+  font-weight: 850;
+}
+
+.batch-card {
+  margin-top: 28rpx;
+  padding: 22rpx;
+  border-radius: 16rpx;
+  background: #f3f8ff;
+}
+
+.batch-total-label,
+.batch-total-title,
+.batch-total-value,
+.batch-summary,
+.batch-number,
+.batch-prize {
+  display: block;
+}
+
+.batch-total-card {
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #fff;
+}
+
+.batch-total-label {
+  color: #667085;
+  font-size: 23rpx;
+  line-height: 1.35;
+}
+
+.batch-total-title {
+  margin-top: 12rpx;
+  color: #344054;
+  font-size: 24rpx;
+  line-height: 1.35;
+  font-weight: 750;
+}
+
+.batch-total-value {
+  margin-top: 8rpx;
+  color: #101828;
+  font-size: 46rpx;
+  line-height: 1.15;
+  font-weight: 850;
+}
+
+.batch-summary {
+  margin-top: 14rpx;
+  color: #667085;
+  font-size: 22rpx;
+  line-height: 1.45;
+}
+
+.batch-list {
+  margin-top: 18rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+  background: #fff;
+}
+
+.batch-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx 20rpx;
+  border-bottom: 1rpx solid #edf2f7;
+}
+
+.batch-item:last-child {
+  border-bottom: 0;
+}
+
+.batch-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.batch-line {
+  display: flex;
+  align-items: center;
+}
+
+.batch-number {
+  color: #101828;
+  font-size: 27rpx;
+  line-height: 1.35;
+  font-weight: 760;
+}
+
+.batch-prize {
+  flex: none;
+  max-width: 190rpx;
+  color: #101828;
+  font-size: 25rpx;
+  line-height: 1.35;
+  font-weight: 760;
+  text-align: right;
+  word-break: break-all;
+}
+
+.detail-card {
+  margin-top: 22rpx;
+}
+
+.detail-heading {
+  color: #344054;
+  font-size: 27rpx;
+  font-weight: 750;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.detail-item {
+  min-height: 102rpx;
+  box-sizing: border-box;
+  padding: 18rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.field-label {
+  color: #7b8794;
+  font-size: 22rpx;
+  line-height: 1.3;
+}
+
+.field-value {
+  margin-top: 8rpx;
+  color: #111827;
+  font-size: 25rpx;
+  line-height: 1.4;
+  font-weight: 650;
+  word-break: break-all;
+}
+
+.save-btn {
+  margin-top: 28rpx;
+}

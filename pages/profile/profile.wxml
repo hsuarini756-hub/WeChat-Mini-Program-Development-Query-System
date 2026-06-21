@@ -1,0 +1,118 @@
+<view class="page profile-page">
+  <view class="summary-card">
+    <text class="summary-label">🏆 当前中奖总金额</text>
+    <text class="summary-amount">¥{{stats.total_prize_amount}}</text>
+    <view class="summary-meta">
+      <text>中奖记录 {{stats.record_count}} 条</text>
+      <text>利润台账 {{ledgerSummary.record_count}} 条</text>
+    </view>
+  </view>
+
+  <view class="section panel">
+    <view class="section-title-row">
+      <view>
+        <text class="section-title">🧮 利润计算器</text>
+        <text class="section-hint">记录花销和中奖金额，自动算今日利润</text>
+      </view>
+    </view>
+
+    <text class="label">日期</text>
+    <picker mode="date" value="{{ledgerForm.record_date}}" bindchange="onLedgerDateChange">
+      <view class="date-input">
+        <text class="{{ledgerDateClass}}">{{ledgerDateText}}</text>
+      </view>
+    </picker>
+
+    <view class="row amount-row">
+      <view class="grow">
+        <text class="label">花销金额</text>
+        <input class="input" type="digit" placeholder="0.00" value="{{ledgerForm.expense_amount}}" data-key="expense_amount" bindinput="onLedgerInput" />
+      </view>
+      <view class="grow">
+        <text class="label">中奖金额</text>
+        <input class="input" type="digit" placeholder="0.00" value="{{ledgerForm.prize_amount}}" data-key="prize_amount" bindinput="onLedgerInput" />
+      </view>
+    </view>
+
+    <view class="profit-line">
+      <text class="profit-label">今日利润</text>
+      <text class="{{ledgerProfitClass}}">¥{{ledgerProfitPreview}}</text>
+    </view>
+
+    <view class="optional-row">
+      <view class="grow">
+        <text class="label">票据张数（可空）</text>
+        <input class="input" type="number" placeholder="如 3" value="{{ledgerForm.ticket_count}}" data-key="ticket_count" bindinput="onLedgerInput" />
+      </view>
+      <view class="grow">
+        <text class="label">备注（可空）</text>
+        <input class="input" placeholder="如 餐饮消费" value="{{ledgerForm.note}}" data-key="note" bindinput="onLedgerInput" />
+      </view>
+    </view>
+
+    <button class="btn-primary submit" loading="{{savingLedger}}" bindtap="saveLedger">✨ 添加记录</button>
+
+    <view class="ledger-strip">
+      <text>💸 花销 ¥{{ledgerSummary.expense_amount}}</text>
+      <text>💰 中奖 ¥{{ledgerSummary.prize_amount}}</text>
+      <text>📈 利润 ¥{{ledgerSummary.profit_amount}}</text>
+    </view>
+  </view>
+
+  <view class="section panel detail-panel">
+    <view class="section-title-row">
+      <view>
+        <text class="section-title">📒 记录明细</text>
+        <text class="section-hint">金额统计和可删除记录都在这里</text>
+      </view>
+      <button class="mini-btn" bindtap="loadAll">刷新</button>
+    </view>
+
+    <view class="detail-block">
+      <text class="block-title">📍 各地区金额</text>
+      <view wx:if="{{!hasRegionTotals}}" class="empty small">暂无地区统计</view>
+      <view wx:if="{{hasRegionTotals}}" class="stat-list">
+        <view wx:for="{{regionTotals}}" wx:key="region_code" class="stat-row">
+          <text class="stat-name">{{item.region_text}}</text>
+          <text class="stat-money">¥{{item.prize_amount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-block">
+      <text class="block-title">🎉 中奖记录</text>
+      <view wx:if="{{!hasPrizeRecords}}" class="empty small">暂无中奖记录</view>
+      <view wx:if="{{hasPrizeRecords}}" class="record-list">
+        <view wx:for="{{records}}" wx:key="id" class="record">
+          <view class="record-main">
+            <text class="record-title">{{item.title_text}}</text>
+            <text class="record-sub">{{item.sub_text}}</text>
+          </view>
+          <button class="delete-btn" data-id="{{item.id}}" bindtap="deletePrize">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-block last">
+      <text class="block-title">📈 利润记录</text>
+      <view wx:if="{{!hasLedgerRecords}}" class="empty small">暂无利润记录</view>
+      <view wx:if="{{hasLedgerRecords}}" class="record-list">
+        <view wx:for="{{ledgerRecords}}" wx:key="id" class="record">
+          <view class="record-main">
+            <view class="ledger-record-title">
+              <text class="record-title">{{item.record_date}}</text>
+              <text class="{{item.profit_class}}">¥{{item.profit_amount}}</text>
+            </view>
+            <text class="record-sub">花销 ¥{{item.expense_amount}} / 中奖 ¥{{item.prize_amount}} / {{item.ticket_count}} 张</text>
+          </view>
+          <button class="delete-btn" data-id="{{item.id}}" bindtap="deleteLedger">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text class="notice-title">📌 重要提醒</text>
+    <text class="notice-text">{{disclaimerText}}</text>
+  </view>
+</view>

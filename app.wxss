@@ -1,0 +1,167 @@
+page {
+  min-height: 100%;
+  background: #f5f7fb;
+  color: #101828;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  border-radius: 14rpx;
+  box-sizing: border-box;
+  font-weight: 650;
+}
+
+button::after {
+  border: 0;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28rpx 28rpx 56rpx;
+}
+
+.section {
+  margin-top: 24rpx;
+}
+
+.panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26rpx;
+  border: 1rpx solid #e6edf7;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.05);
+}
+
+.title {
+  display: block;
+  color: #101828;
+  font-size: 38rpx;
+  line-height: 1.28;
+  font-weight: 800;
+}
+
+.subtle {
+  display: block;
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.label {
+  display: block;
+  margin: 22rpx 0 10rpx;
+  color: #344054;
+  font-size: 25rpx;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 82rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #d9e2ef;
+  border-radius: 14rpx;
+  background: #f8fafc;
+  color: #101828;
+  font-size: 28rpx;
+}
+
+.input:focus {
+  border-color: #2f80ed;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.row > .grow,
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-line,
+.btn-plain {
+  margin: 0;
+  min-height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+
+.btn-primary {
+  background: #2f80ed;
+  color: #fff;
+  box-shadow: 0 12rpx 26rpx rgba(47, 128, 237, 0.2);
+}
+
+.btn-secondary {
+  background: #eaf3ff;
+  color: #2f80ed;
+}
+
+.btn-plain {
+  background: #f4f7fb;
+  color: #344054;
+}
+
+.btn-line {
+  border: 1rpx solid #d7e0ec;
+  background: #fff;
+  color: #344054;
+}
+
+.disclaimer {
+  margin-top: 28rpx;
+  padding: 20rpx;
+  border: 1rpx solid #f1d69a;
+  border-radius: 16rpx;
+  background: #fffaf0;
+  color: #7a5600;
+  font-size: 22rpx;
+  line-height: 1.65;
+}
+
+.notice-title,
+.notice-text {
+  display: block;
+}
+
+.notice-title {
+  margin-bottom: 8rpx;
+  color: #6b4b00;
+  font-size: 24rpx;
+  font-weight: 750;
+}
+
+.notice-text {
+  color: #7a5600;
+  font-size: 22rpx;
+  line-height: 1.65;
+}
+
+.data-note {
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 28rpx 0;
+  color: #98a2b3;
+  font-size: 25rpx;
+  line-height: 1.5;
+  text-align: center;
+}

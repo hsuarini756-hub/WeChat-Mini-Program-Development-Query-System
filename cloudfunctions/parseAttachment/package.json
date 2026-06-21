@@ -1,0 +1,9 @@
+{
+  "name": "parseAttachment",
+  "version": "1.0.0",
+  "description": "解析公告附件（PDF）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "adminGetDashboard",
+  "version": "1.0.0",
+  "description": "后台仪表盘聚合数据",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "getRegionDetail",
+  "version": "1.0.0",
+  "description": "获取地区详情（含规则摘要）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

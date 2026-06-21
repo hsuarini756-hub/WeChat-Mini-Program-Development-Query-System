@@ -1,0 +1,31 @@
+{
+  "_id": "rule_440300",
+  "region_code": "440300",
+  "patch": {
+    "program_status": "active",
+    "program_name": "2026 年深圳市有奖发票活动",
+    "official_source_name": "国家税务总局深圳市税务局",
+    "official_source_url": "https://shenzhen.chinatax.gov.cn",
+    "official_notice_url": "https://shenzhen.chinatax.gov.cn/notice/2026.html",
+    "invoice_types": ["增值税电子普通发票", "全电发票"],
+    "eligible_industries": ["餐饮", "零售", "住宿"],
+    "excluded_industries": ["金融保险", "房地产销售"],
+    "min_amount": 50.00,
+    "max_amount": 10000.00,
+    "draw_cycle": "monthly",
+    "draw_day_rule": "次月 15 日",
+    "period_rule": "YYYY-MM",
+    "claim_deadline_days": 60,
+    "claim_method": "线上兑奖（深圳税务公众号）或线下办税服务厅",
+    "claim_materials": ["中奖发票电子原件", "身份证正反面", "银行卡"],
+    "need_original_invoice": true,
+    "need_identity": true,
+    "tax_withholding_note": "中奖金额超过 800 元的，平台代扣个人所得税",
+    "rule_summary": "深圳市消费者索取符合条件的发票，即可参与每月摇奖",
+    "admin_note": "已与深圳税务局公告核实",
+    "last_verified_at": "2026-06-18T02:35:00+08:00",
+    "data_source_type": "mixed",
+    "auto_update_enabled": true
+  },
+  "change_reason": "完成人工复核，切换为 active"
+}

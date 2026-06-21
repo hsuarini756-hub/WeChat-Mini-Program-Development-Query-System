@@ -1,0 +1,9 @@
+{
+  "name": "saveInvoiceHistory",
+  "version": "1.0.0",
+  "description": "保存用户发票历史（含脱敏）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

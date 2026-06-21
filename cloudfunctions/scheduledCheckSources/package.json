@@ -1,0 +1,9 @@
+{
+  "name": "scheduledCheckSources",
+  "version": "1.0.0",
+  "description": "定时检查所有启用数据源（CloudBase 定时器入口）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

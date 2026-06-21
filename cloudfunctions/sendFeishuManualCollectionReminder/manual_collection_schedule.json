@@ -1,0 +1,308 @@
+{
+  "version": "2026-06-20",
+  "timezone": "Asia/Shanghai",
+  "default_lookahead_days": 2,
+  "default_overdue_days": 5,
+  "tasks": [
+    {
+      "city": "开封",
+      "priority": "P0",
+      "access_type": "direct_download",
+      "cadence": "每半月1次",
+      "source": "swj.kaifeng.gov.cn",
+      "method": "打开页面后人工点击下载DOC按钮",
+      "watch_dates": ["2026-07-03", "2026-07-18", "2026-08-03"],
+      "note": "剩余第9-11期，公布通常在期末后3-5天。"
+    },
+    {
+      "city": "沈阳",
+      "priority": "P0",
+      "access_type": "waf_browser",
+      "cadence": "约每月1-2次",
+      "source": "swj.shenyang.gov.cn",
+      "method": "浏览器手动访问，遇到WAF时人工打开页面下载",
+      "watch_dates": ["2026-06-29", "2026-07-14", "2026-07-29"],
+      "note": "WAF防护，自动化不稳定，浏览器人工访问优先。"
+    },
+    {
+      "city": "大连",
+      "priority": "P1",
+      "access_type": "app_query",
+      "cadence": "每月1次",
+      "source": "云闪付APP",
+      "method": "云闪付APP -> 政府促消费 -> 有奖发票 -> 定期抽奖获奖名单查询",
+      "watch_dates": ["2026-07-12"],
+      "note": "第5期预计7月10-12日，活动最后一期。"
+    },
+    {
+      "city": "无锡",
+      "priority": "P1",
+      "access_type": "app_query",
+      "cadence": "每月1次",
+      "source": "云闪付APP / 无锡观察APP",
+      "method": "进入有奖发票专区查询名单",
+      "watch_dates": ["2026-06-22", "2026-07-22"],
+      "note": "第4期应已公布，第5期约7月20-22日。"
+    },
+    {
+      "city": "湖州",
+      "priority": "P0",
+      "access_type": "app_or_media",
+      "cadence": "每周1次",
+      "source": "南太湖号APP / 澎湃新闻",
+      "method": "南太湖号APP有奖发票专区，分别采集每周幸运大奖和特别奖",
+      "watch_dates": ["2026-06-20", "2026-06-27", "2026-07-04", "2026-07-11", "2026-07-18", "2026-07-25"],
+      "note": "周更，用户粘性高，优先抢。"
+    },
+    {
+      "city": "绍兴",
+      "priority": "P0",
+      "access_type": "app_query",
+      "cadence": "每半月1次",
+      "source": "绍兴市民云APP",
+      "method": "绍兴市民云APP -> 有奖发票专区",
+      "watch_dates": ["2026-06-20", "2026-07-05", "2026-07-20"],
+      "note": "第4-8期待补，开奖后通常当天公布。"
+    },
+    {
+      "city": "烟台",
+      "priority": "P2",
+      "access_type": "media_watch",
+      "cadence": "每月1次",
+      "source": "烟台商务相关页面 / 胶东在线等媒体",
+      "method": "搜索城市名和有奖发票中奖名单，人工确认后下载或截图整理",
+      "watch_dates": ["2026-07-13"],
+      "note": "第8期约7月13日，活动最后一期。"
+    },
+    {
+      "city": "昆明",
+      "priority": "P1",
+      "access_type": "wechat_mp",
+      "cadence": "每月1次",
+      "source": "昆明市商务局公众号",
+      "method": "公众号内查询中奖名单，必要时按当前查询页手工录入",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "第3-4期预计每月下旬。"
+    },
+    {
+      "city": "西宁",
+      "priority": "P1",
+      "access_type": "wechat_or_search",
+      "cadence": "每月1次",
+      "source": "西宁市商务局公众号 / 本地宝页面",
+      "method": "公众号或本地宝查询入口，人工下载或转录",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "第4-5期约6月和7月。"
+    },
+    {
+      "city": "长春",
+      "priority": "P1",
+      "access_type": "app_query",
+      "cadence": "每月1次",
+      "source": "云闪付APP长春专区",
+      "method": "云闪付APP -> 有奖发票 -> 长春专区",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "剩余约第4-5期。"
+    },
+    {
+      "city": "银川",
+      "priority": "P1",
+      "access_type": "wechat_or_search",
+      "cadence": "每月2次",
+      "source": "银川市商务局公众号 / 银川本地宝",
+      "method": "公众号和本地宝双查，优先采集700元定期开奖名单",
+      "watch_dates": ["2026-07-03", "2026-07-18"],
+      "note": "7月上半月和下半月预计各1期。"
+    },
+    {
+      "city": "厦门",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "共5期",
+      "source": "swj.xm.gov.cn 通知公告",
+      "method": "搜索通知公告并下载附件",
+      "watch_dates": ["2026-07-20"],
+      "note": "第5期约7月18-20日，最后一期。"
+    },
+    {
+      "city": "黄山",
+      "priority": "P1",
+      "access_type": "app_query",
+      "cadence": "共6期",
+      "source": "黄山一卡通小程序 / 建行生活APP",
+      "method": "APP/小程序查询后人工整理",
+      "watch_dates": ["2026-06-25", "2026-07-10", "2026-07-25"],
+      "note": "第4-6期待补。"
+    },
+    {
+      "city": "泉州",
+      "priority": "P1",
+      "access_type": "wechat_or_app",
+      "cadence": "共6期",
+      "source": "泉州市商务局公众号 / 云闪付APP",
+      "method": "公众号或云闪付查询，人工下载/整理",
+      "watch_dates": ["2026-07-03", "2026-07-16", "2026-08-03"],
+      "note": "第4-6期预计7月初、7月中、8月初。"
+    },
+    {
+      "city": "海口",
+      "priority": "P1",
+      "access_type": "web_search",
+      "cadence": "每月1次",
+      "source": "m.haikou.bendibao.com",
+      "method": "搜索有奖发票，补齐第3-5期",
+      "watch_dates": ["2026-06-21", "2026-07-15"],
+      "note": "第3-4期已过待补，第5期约7月中旬。"
+    },
+    {
+      "city": "南京",
+      "priority": "P1",
+      "access_type": "wechat_or_app",
+      "cadence": "每月1次",
+      "source": "南京商务公众号 / 云闪付APP",
+      "method": "公众号或云闪付查询附件",
+      "watch_dates": ["2026-06-21", "2026-07-20"],
+      "note": "第4期应已公布，第5期约7月20日。"
+    },
+    {
+      "city": "赣州",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "每月1次",
+      "source": "swj.ganzhou.gov.cn",
+      "method": "关注全城探索家、寻味赣州、幸运消费者名单",
+      "watch_dates": ["2026-07-22"],
+      "note": "第5期约7月20-25日，幸运消费者不定期。"
+    },
+    {
+      "city": "镇江",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "每月1次",
+      "source": "镇江市商务局相关页面",
+      "method": "搜索公告并下载xlsx",
+      "watch_dates": ["2026-06-30", "2026-07-30"],
+      "note": "约6月30日、7月30日。"
+    },
+    {
+      "city": "江门",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "每月1次",
+      "source": "jiangmen.gov.cn",
+      "method": "商务相关公告搜索，补齐第2-5期",
+      "watch_dates": ["2026-06-21", "2026-07-15"],
+      "note": "第2-4期已过待补，第5期约7月。"
+    },
+    {
+      "city": "日照",
+      "priority": "P1",
+      "access_type": "web_search",
+      "cadence": "每月10-12日",
+      "source": "rz.bendibao.com",
+      "method": "日照本地宝搜索并下载名单",
+      "watch_dates": ["2026-07-12", "2026-08-12", "2026-09-12", "2026-10-12", "2026-11-12", "2026-12-12"],
+      "note": "活动到12月，长期保留。"
+    },
+    {
+      "city": "合肥",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "每月1次",
+      "source": "合肥市商务相关页面 / cdhao.com",
+      "method": "补齐第2-5期，PDF需要转表格",
+      "watch_dates": ["2026-06-21", "2026-07-20"],
+      "note": "第2-4期已过待补，第5期约7月。"
+    },
+    {
+      "city": "咸阳",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "每月1次",
+      "source": "咸阳市商务局相关页面",
+      "method": "线下摇奖、特别抽奖、汽车专项分别检查",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "第4-5期待补。"
+    },
+    {
+      "city": "湘潭",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "阶段抽奖",
+      "source": "湘潭市商务局相关页面",
+      "method": "检查第3阶段第1-2期和专项活动",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "约2期待补。"
+    },
+    {
+      "city": "宿州",
+      "priority": "P2",
+      "access_type": "web_watch",
+      "cadence": "约每月1期",
+      "source": "swj.ahsz.gov.cn",
+      "method": "搜索近期名单，确认是否继续开奖",
+      "watch_dates": ["2026-06-25", "2026-07-25"],
+      "note": "需要确认后续期次。"
+    },
+    {
+      "city": "蚌埠",
+      "priority": "P3",
+      "access_type": "closed",
+      "cadence": "已结束",
+      "source": "已采集资料",
+      "method": "每月复核一次是否有补充公告",
+      "watch_dates": ["2026-07-01"],
+      "note": "活动已结束，仅低频复核。"
+    },
+    {
+      "city": "乌鲁木齐",
+      "priority": "P2",
+      "access_type": "web_watch",
+      "cadence": "约每月1次",
+      "source": "wlmq.gov.cn",
+      "method": "关注商务相关公告和本地媒体",
+      "watch_dates": ["2026-06-25", "2026-07-15", "2026-08-15", "2026-09-15"],
+      "note": "名单入口不稳定，按月中旬巡检。"
+    },
+    {
+      "city": "遵义",
+      "priority": "P2",
+      "access_type": "web_watch",
+      "cadence": "约每月1次",
+      "source": "遵义商务相关页面",
+      "method": "关注商务相关公告和本地媒体",
+      "watch_dates": ["2026-06-25", "2026-07-15", "2026-08-15", "2026-09-15"],
+      "note": "名单入口不稳定，按月中旬巡检。"
+    },
+    {
+      "city": "宿迁",
+      "priority": "P1",
+      "access_type": "web_watch",
+      "cadence": "活动至10月31日",
+      "source": "宿迁商务相关页面 / 本地媒体",
+      "method": "每月中下旬检查新期次，采集发票号码名单",
+      "watch_dates": ["2026-07-20", "2026-08-20", "2026-09-20", "2026-10-20"],
+      "note": "周期较长，适合稳定运营更新。"
+    },
+    {
+      "city": "青岛",
+      "priority": "P1",
+      "access_type": "web_or_media",
+      "cadence": "按期次",
+      "source": "青岛商务相关页面 / 本地媒体",
+      "method": "采集脱敏联系方式名单，按手机号前三位后四位查询",
+      "watch_dates": ["2026-06-25", "2026-07-20"],
+      "note": "名单含脱敏联系方式，无姓名列时使用手机号片段查询。"
+    },
+    {
+      "city": "衢州",
+      "priority": "P0",
+      "access_type": "web_or_app",
+      "cadence": "按期次",
+      "source": "衢州相关公告 / APP",
+      "method": "第6期按姓名首字+手机号片段，其余按发票号；注意作废名单",
+      "watch_dates": ["2026-06-25", "2026-07-10", "2026-07-25"],
+      "note": "查询规则混合，导入前先确认字段。"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "sourceHealthCheck",
+  "version": "1.0.0",
+  "description": "数据源健康度巡检",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

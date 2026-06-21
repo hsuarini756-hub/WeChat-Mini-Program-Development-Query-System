@@ -1,0 +1,12 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "minifyJS": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
+    "uglifyFileName": true,
+    "ignoreUploadUnusedFiles": true
+  }
+}

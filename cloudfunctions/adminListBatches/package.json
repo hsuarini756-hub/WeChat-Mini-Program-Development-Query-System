@@ -1,0 +1,9 @@
+{
+  "name": "adminListBatches",
+  "version": "1.0.0",
+  "description": "后台列出自动导入批次",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

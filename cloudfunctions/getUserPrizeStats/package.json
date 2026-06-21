@@ -1,0 +1,9 @@
+{
+  "name": "getUserPrizeStats",
+  "version": "1.0.0",
+  "description": "用户中奖金额汇总和地区统计",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

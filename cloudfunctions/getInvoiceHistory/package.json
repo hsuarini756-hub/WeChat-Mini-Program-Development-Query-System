@@ -1,0 +1,9 @@
+{
+  "name": "getInvoiceHistory",
+  "version": "1.0.0",
+  "description": "查询用户发票历史（仅返回脱敏字段）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

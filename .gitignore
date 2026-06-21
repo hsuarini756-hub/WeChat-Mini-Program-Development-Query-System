@@ -1,0 +1,52 @@
+# Local dependencies
+node_modules/
+cloudfunctions/**/node_modules/
+
+# WeChat DevTools private files
+project.private.config.json
+miniprogram_npm/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+*.local.json
+new_excel_import_config.local.json
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.temp
+*.fail.txt
+.cache/
+.tmp/
+.tmp_scheduled_import/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated large data files
+seeds/additional_winning_items.seed.json
+seeds/scheduled_result_shard_chunks/
+cloudfunctions/adminSeedDatabase/seeds/additional_winning_chunks/
+
+# Locally collected source files
+*.xls
+*.xlsx
+~$*
+
+# Local vendored Python dependencies
+tools/pydeps/
+
+# Build and coverage output
+dist/
+build/
+coverage/
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+{
+  "name": "sendDrawNotifications",
+  "version": "1.0.0",
+  "description": "发送开奖命中通知（订阅消息）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0",
+    "wx-server-sdk": "^3.0.1"
+  }
+}

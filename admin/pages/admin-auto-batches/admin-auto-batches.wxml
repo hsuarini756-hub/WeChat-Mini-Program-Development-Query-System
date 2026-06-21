@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="header">
+    <text class="title">批次审核</text>
+    <text class="sub">§五.9 待审核 → 通过/编辑后入库/驳回/重新解析/回滚</text>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab === 'pending' ? 'tab-on' : ''}}" data-tab="pending" bindtap="onTab">待审核 ({{counts.pending}})</view>
+    <view class="tab {{tab === 'imported' ? 'tab-on' : ''}}" data-tab="imported" bindtap="onTab">已入库 ({{counts.imported}})</view>
+    <view class="tab {{tab === 'rejected' ? 'tab-on' : ''}}" data-tab="rejected" bindtap="onTab">已驳回 ({{counts.rejected}})</view>
+    <view class="tab {{tab === 'failed' ? 'tab-on' : ''}}" data-tab="failed" bindtap="onTab">失败 ({{counts.failed}})</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{batches}}" wx:key="_id" class="card" data-id="{{item._id}}" bindtap="onOpen">
+      <view class="row">
+        <text class="card-title">{{item.notice_title_text}}</text>
+        <view class="status status-{{item.status}}">{{item.status_text}}</view>
+      </view>
+      <text class="meta">期次：{{item.period_text}}</text>
+      <text class="meta">地区：{{item.region_code_text}}　行数：{{item.result_count_text}}/去重{{item.result_count_after_dedup_text}}</text>
+      <text class="meta">置信度：{{item.confidence_percent}}%　低置信行：{{item.low_confidence_row_count_text}}</text>
+      <text class="meta">解析器：{{item.parser_text}}</text>
+      <text class="meta warn" wx:if="{{item.error_message}}">错误：{{item.error_message}}</text>
+      <text class="meta" wx:if="{{item.auto_approved}}">已自动通过（{{item.reviewer_note}}）</text>
+      <text class="meta">创建：{{item.created_at_text}}</text>
+    </view>
+    <view class="empty" wx:if="{{batches.length === 0}}">暂无批次</view>
+  </view>
+
+  <!-- 详情抽屉 -->
+  <view class="drawer" wx:if="{{detail}}">
+    <view class="drawer-mask" bindtap="onCloseDetail"></view>
+    <view class="drawer-body">
+      <text class="drawer-title">{{detail.notice_title_text}}</text>
+      <text class="meta">状态：{{detail.status_text}}</text>
+      <text class="meta">地区：{{detail.region_code_text}}</text>
+      <text class="meta">期次：{{detail.period_text}}</text>
+      <text class="meta">开奖日期：{{detail.detected_draw_date_text}}</text>
+      <text class="meta">兑奖截止：{{detail.detected_claim_deadline_text}}</text>
+      <text class="meta">置信度：{{detail.confidence_percent}}%</text>
+      <text class="meta warn" wx:if="{{detail.error_message}}">{{detail.error_message}}</text>
+
+      <view class="row mt">
+        <button class="btn-ghost" bindtap="onCopyUrl">复制源链接</button>
+        <button class="btn-ghost" bindtap="onPreviewSource">查看源快照</button>
+      </view>
+
+      <text class="drawer-title mt">中奖行（{{rows.length}}）</text>
+      <scroll-view scroll-y class="rows-list">
+        <view class="row-item" wx:for="{{rows}}" wx:key="_id" data-id="{{item._id}}">
+          <view class="row">
+            <text class="row-no">#{{item.row_index_text}}</text>
+            <text class="row-prize">{{item.prize_level_text}}</text>
+            <text class="row-amt" wx:if="{{item.prize_amount_text}}">¥{{item.prize_amount_text}}</text>
+            <text class="conf {{item.confidence_class}}">置信 {{item.confidence_percent}}</text>
+          </view>
+          <text class="meta">号码：{{item.invoice_number_text}}</text>
+          <text class="meta" wx:if="{{item.invoice_amount_text}}">金额：¥{{item.invoice_amount_text}}</text>
+          <view class="edit-row" wx:if="{{editingRowId === item._id}}">
+            <input class="ipt" placeholder="奖项" value="{{editRow.prize_level}}" data-key="prize_level" bindinput="onEditRowInput"/>
+            <input class="ipt" placeholder="奖金" value="{{editRow.prize_amount}}" data-key="prize_amount" bindinput="onEditRowInput"/>
+            <view class="row">
+              <button class="btn-mini" bindtap="onSaveRow">保存</button>
+              <button class="btn-mini" bindtap="onCancelRow">取消</button>
+            </view>
+          </view>
+          <view class="row" wx:else>
+            <button class="btn-mini" data-id="{{item._id}}" data-action="edit" bindtap="onRowAction">编辑</button>
+            <button class="btn-mini danger" data-id="{{item._id}}" data-action="delete" bindtap="onRowAction">删除</button>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="actions mt">
+        <text class="lbl">最终期次（确认后用于入库）</text>
+        <input class="ipt" value="{{overridePeriod}}" bindinput="onOverridePeriodInput"/>
+        <text class="lbl">驳回原因 / 操作备注</text>
+        <textarea class="ipt" value="{{actionReason}}" bindinput="onActionReasonInput"></textarea>
+        <view class="row mt">
+          <button class="btn-primary" bindtap="onApprove">通过</button>
+          <button class="btn-primary" bindtap="onEditApprove">修改后入库</button>
+        </view>
+        <view class="row mt">
+          <button class="btn-ghost" bindtap="onRetry">重新解析</button>
+          <button class="btn-ghost danger" bindtap="onReject">驳回</button>
+        </view>
+        <view class="row mt" wx:if="{{detail.status === 'imported'}}">
+          <button class="btn-ghost danger" bindtap="onRollback">回滚（24h 内）</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

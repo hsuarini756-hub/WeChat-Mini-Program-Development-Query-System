@@ -1,0 +1,9 @@
+{
+  "name": "sendFeishuManualCollectionReminder",
+  "version": "1.0.0",
+  "description": "Send Feishu reminders for manual winning-list collection tasks",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

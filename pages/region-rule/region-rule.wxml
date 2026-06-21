@@ -1,0 +1,73 @@
+<view class="page rule-page">
+  <view class="rule-hero">
+    <text class="hero-kicker">📘 地区规则</text>
+    <text class="rule-title">{{title}}</text>
+    <text class="rule-sub">{{queryRegionName}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-state">正在整理规则信息</view>
+
+  <view wx:if="{{!loading}}" class="section panel">
+    <view class="rule-summary">
+      <text class="summary-title">🧾 活动摘要</text>
+      <text class="summary-text">{{ruleSummary}}</text>
+    </view>
+
+    <view class="rule-grid">
+      <view class="rule-item">
+        <text class="item-label">🎯 开奖方式</text>
+        <text class="item-value">{{drawModeText}}</text>
+      </view>
+      <view class="rule-item">
+        <text class="item-label">📅 期次类型</text>
+        <text class="item-value">{{periodTypeText}}</text>
+      </view>
+      <view class="rule-item">
+        <text class="item-label">🗓️ 开奖周期</text>
+        <text class="item-value">{{drawCycleText}}</text>
+      </view>
+      <view class="rule-item">
+        <text class="item-label">⏰ 开奖日期规则</text>
+        <text class="item-value">{{drawDayText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">📌 期次说明</text>
+        <text class="item-value">{{periodRuleText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">🧩 辅助核对</text>
+        <text class="item-value">{{identityText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">🔎 查询方式</text>
+        <text class="item-value">{{queryMethodText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">💳 金额范围</text>
+        <text class="item-value">{{rangeText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">🎁 领取说明</text>
+        <text class="item-value">{{claimText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">📄 常见材料</text>
+        <text class="item-value">{{materialText}}</text>
+      </view>
+      <view class="rule-item">
+        <text class="item-label">📚 整理状态</text>
+        <text class="item-value">{{statusText}}</text>
+      </view>
+      <view class="rule-item wide">
+        <text class="item-label">📥 数据状态</text>
+        <text class="item-value">{{dataStatusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text class="notice-title">📌 重要提醒</text>
+    <text class="notice-text">{{disclaimerText}}</text>
+  </view>
+  <view class="data-note">📚 {{dataSourceNote}}</view>
+</view>

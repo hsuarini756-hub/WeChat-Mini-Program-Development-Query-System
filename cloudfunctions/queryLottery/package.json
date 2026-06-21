@@ -1,0 +1,9 @@
+{
+  "name": "queryLottery",
+  "version": "1.0.0",
+  "description": "发票中奖查询核心流程",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createAutoImportBatch",
+  "version": "1.0.0",
+  "description": "创建自动导入批次（pending_review）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

@@ -1,0 +1,186 @@
+---
+# 自动更新来源配置表 — 第二板块
+# 来源：依据 §二 第 4 节"地区 + 规则"的设计，配套维护"自动发现 + 定期抓取"所需的来源配置
+# 注意：本文件是配置表（YAML），不是数据表（JSON）。第五板块 worker 会据此创建 official_sources 集合的初始种子
+# 当前所有来源默认 enabled=false，需要人工开启自动抓取
+#
+# 字段说明（详情见 docs/sources_guide.md）：
+#   region_code             6 位行政区划代码
+#   source_name             来源名称（官方门户 / 专题页）
+#   source_type             tax_portal_homepage / tax_notice_list / tax_notice_topic / official_wechat_mp / rss / manual_only
+#   source_url              入口 URL
+#   parser_strategy         html_list_v1 / html_table_v1 / json_api_v1 / pdf_v1 / screenshot_ocr_v1 / none
+#   fetch_cron              cron 表达式（与 fetch_interval_hours 二选一）
+#   fetch_interval_hours    间隔小时数
+#   keyword_filter          关键字命中即视为相关公告
+#   exclude_keywords        反向过滤
+#   min_content_length      内容长度阈值
+#   priority                1..10 调度优先级
+#   expected_period_format  YYYY-MM / YYYY-Qn / YYYY-Hn / YYYY / irregular
+#   notes                   内部备注
+#   enabled                 是否启用自动抓取（默认 false）
+
+version: 1
+generated_at: "2026-06-18T02:25:00+08:00"
+default_enabled: false
+sources:
+
+  # ============ 北京市 ============
+  - region_code: "110000"
+    source_name: "国家税务总局北京市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://beijing.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖", "发票抽奖", "有奖", "摇奖", "中奖"]
+    exclude_keywords: ["通知公告", "政策解读"]
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: "北京活动不定期开启，需持续监测"
+    enabled: false
+
+  # ============ 上海市 ============
+  - region_code: "310000"
+    source_name: "国家税务总局上海市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://shanghai.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖", "发票抽奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: "上海活动公告通常在公告分类下"
+    enabled: false
+
+  # ============ 江苏省 ============
+  - region_code: "320000"
+    source_name: "国家税务总局江苏省税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://jiangsu.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false
+
+  # ============ 浙江省 ============
+  - region_code: "330000"
+    source_name: "国家税务总局浙江省税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://zhejiang.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false
+
+  # ============ 广东省 ============
+  - region_code: "440000"
+    source_name: "国家税务总局广东省税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://guangdong.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖", "发票抽奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: "广东活动活跃，监测频率可提高"
+    enabled: false
+
+  # ============ 深圳市 ============
+  - region_code: "440300"
+    source_name: "国家税务总局深圳市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://shenzhen.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 12
+    keyword_filter: ["有奖发票", "发票摇奖", "发票抽奖", "深圳有奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 7
+    expected_period_format: YYYY-MM
+    notes: "深圳活动频率较高，建议 12h 抓取一次"
+    enabled: false
+
+  # ============ 大连市 ============
+  - region_code: "210200"
+    source_name: "国家税务总局大连市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://dalian.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false
+
+  # ============ 宁波市 ============
+  - region_code: "330200"
+    source_name: "国家税务总局宁波市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://ningbo.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false
+
+  # ============ 厦门市 ============
+  - region_code: "350200"
+    source_name: "国家税务总局厦门市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://xiamen.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false
+
+  # ============ 青岛市 ============
+  - region_code: "370200"
+    source_name: "国家税务总局青岛市税务局 - 通知公告"
+    source_type: tax_notice_list
+    source_url: "https://qingdao.chinatax.gov.cn/xxgk/tzgg/"
+    parser_strategy: html_list_v1
+    fetch_cron: ""
+    fetch_interval_hours: 24
+    keyword_filter: ["有奖发票", "发票摇奖"]
+    exclude_keywords: []
+    min_content_length: 80
+    priority: 5
+    expected_period_format: irregular
+    notes: ""
+    enabled: false

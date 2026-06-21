@@ -1,0 +1,9 @@
+{
+  "name": "getRegions",
+  "version": "1.0.0",
+  "description": "获取地区列表（小程序首屏选择）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

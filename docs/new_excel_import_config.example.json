@@ -1,0 +1,12 @@
+{
+  "env_id": "cloud1-d2gggk9jp33603fb8",
+  "setup_token": "请填你在 adminSeedDatabase 云函数环境变量里配置的 SETUP_TOKEN",
+  "function_name": "adminSeedDatabase",
+  "feishu_webhook_url": "请填飞书机器人 Webhook 地址；不填则不通知",
+  "feishu_bot_secret": "如果飞书机器人开启签名校验，请填写密钥；未开启可留空",
+  "inbox_dir": "C:\\Users\\21402\\Desktop\\微信小程序开发\\新获取名单",
+  "archive_root": "C:\\Users\\21402\\Desktop\\微信小程序开发\\定期中奖名单",
+  "docs_per_call": 5,
+  "sleep": 0.1,
+  "npx": ""
+}

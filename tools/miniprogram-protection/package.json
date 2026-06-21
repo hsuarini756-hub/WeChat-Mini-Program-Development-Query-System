@@ -1,0 +1,12 @@
+{
+  "name": "miniprogram-protection-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "微信小程序上传前客户端混淆与去调试信息工具",
+  "scripts": {
+    "harden": "node harden-miniprogram.js"
+  },
+  "dependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

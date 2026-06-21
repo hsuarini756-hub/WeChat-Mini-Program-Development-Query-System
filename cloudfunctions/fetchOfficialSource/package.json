@@ -1,0 +1,9 @@
+{
+  "name": "fetchOfficialSource",
+  "version": "1.0.0",
+  "description": "拉取某个数据源的最新页面并入库快照",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

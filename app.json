@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/regions/regions",
+    "pages/region-rule/region-rule",
+    "pages/result/result",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "admin/pages/admin-auto-batches/admin-auto-batches",
+    "admin/pages/admin-auto-logs/admin-auto-logs",
+    "admin/pages/admin-sources/admin-sources"
+  ],
+  "window": {
+    "navigationBarTitleText": "票奖小助手",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7FB",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

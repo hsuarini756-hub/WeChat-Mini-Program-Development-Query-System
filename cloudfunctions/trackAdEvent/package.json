@@ -1,0 +1,9 @@
+{
+  "name": "trackAdEvent",
+  "version": "1.0.0",
+  "description": "广告事件埋点",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

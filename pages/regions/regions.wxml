@@ -1,0 +1,98 @@
+<view class="page regions-page">
+  <view class="region-hero">
+    <text class="hero-kicker">地区选择</text>
+    <text class="region-title">输入城市或省份名称</text>
+    <view class="search-box">
+      <text class="search-mark">⌕</text>
+      <input
+        class="search-input"
+        placeholder="如 南京 / 江门 / 安徽"
+        value="{{query}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <button wx:if="{{hasQuery}}" class="clear-search" bindtap="clearSearch">清空</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-state">{{emptyText}}</view>
+
+  <view wx:if="{{searching}}" class="section">
+    <view wx:if="{{hasSearchResults}}">
+      <view
+        wx:for="{{searchResults}}"
+        wx:key="region_code"
+        class="{{item.selectedClass}}"
+        data-code="{{item.region_code}}"
+        bindtap="chooseRegion"
+      >
+        <view class="region-main">
+          <text class="region-name">{{item.region_name}}</text>
+          <text class="region-sub">{{item.short_name}}</text>
+          <text class="{{item.statusClass}}">{{item.statusText}}</text>
+          <text class="mode-note">🎯 {{item.drawModeText}}</text>
+          <text class="rule-link" data-code="{{item.region_code}}" catchtap="goRule">📘 {{item.ruleTitle}}</text>
+        </view>
+        <text class="select-pill">{{item.selectedText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{!hasSearchResults}}" class="panel empty-state">暂未找到已确认开展的匹配地区</view>
+  </view>
+
+  <view wx:if="{{showGroups}}" class="section">
+    <view wx:for="{{groups}}" wx:key="region_code" class="region-group">
+      <view class="region-group-card">
+        <view class="region-main">
+          <text class="region-name">{{item.groupTitle}}</text>
+          <text class="region-sub">{{item.groupSubtitle}}</text>
+          <text class="mode-note">📍 {{item.childCountText}}</text>
+        </view>
+        <button class="toggle-btn" data-code="{{item.region_code}}" bindtap="toggleGroup">{{item.toggleText}}</button>
+      </view>
+
+      <view wx:if="{{item.expanded}}" class="child-list">
+        <view
+          wx:for="{{item.children}}"
+          wx:for-item="child"
+          wx:key="region_code"
+          class="{{child.childSelectedClass}}"
+          data-code="{{child.region_code}}"
+          bindtap="chooseRegion"
+        >
+          <view>
+            <text class="child-name">{{child.region_name}}</text>
+            <text class="child-sub">{{child.short_name}}</text>
+            <text class="{{child.statusClass}}">{{child.statusText}}</text>
+            <text class="child-mode-note">🎯 {{child.drawModeText}}</text>
+            <text class="child-rule-link" data-code="{{child.region_code}}" catchtap="goRule">📘 {{child.ruleTitle}}</text>
+          </view>
+          <text class="select-pill soft">{{child.selectedText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="all-city-section">
+      <view class="region-group-card">
+        <view class="region-main">
+          <text class="region-name">全部城市</text>
+          <text class="region-sub">不想搜索时，可在这里直接点选</text>
+          <text class="mode-note">📍 {{allRegionCards.length}} 个地区</text>
+        </view>
+      </view>
+      <view
+        wx:for="{{allRegionCards}}"
+        wx:key="region_code"
+        class="{{item.selectedClass}} compact"
+        data-code="{{item.region_code}}"
+        bindtap="chooseRegion"
+      >
+        <view class="region-main">
+          <text class="region-name">{{item.region_name}}</text>
+          <text class="{{item.statusClass}}">{{item.statusText}}</text>
+          <text class="mode-note">🎯 {{item.drawModeText}}</text>
+        </view>
+        <text class="select-pill">{{item.selectedText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

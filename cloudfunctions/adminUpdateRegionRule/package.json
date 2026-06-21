@@ -1,0 +1,9 @@
+{
+  "name": "adminUpdateRegionRule",
+  "version": "1.0.0",
+  "description": "更新地区抽奖规则",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

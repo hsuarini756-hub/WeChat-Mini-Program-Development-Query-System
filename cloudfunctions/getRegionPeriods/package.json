@@ -1,0 +1,10 @@
+{
+  "name": "getRegionPeriods",
+  "version": "1.0.0",
+  "description": "获取地区已整理开奖期次列表",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0",
+    "wx-server-sdk": "latest"
+  }
+}

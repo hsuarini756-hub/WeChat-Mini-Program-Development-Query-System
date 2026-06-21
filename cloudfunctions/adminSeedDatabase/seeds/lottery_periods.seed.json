@@ -1,0 +1,62 @@
+[
+  {
+    "region_code": "440000",
+    "period": "gd-2022-07-08",
+    "period_name": "广东省2022年第一期定期开奖",
+    "period_year": 2022,
+    "period_index": 1,
+    "draw_date": "2022-07-08",
+    "invoice_date_from": "2022-05-16",
+    "invoice_date_to": "2022-07-05",
+    "status": "imported",
+    "result_count": 65,
+    "source_url": "http://guangdong.chinatax.gov.cn/gdsw/tzgg/2022-07/08/content_898278063e304c03b2b7f7268bd8208c.shtml",
+    "source_snapshot_url": "440000-15f90612715b7598.html",
+    "import_batch_id": "public_gd_gd-2022-07-08"
+  },
+  {
+    "region_code": "440000",
+    "period": "gd-2025-01-24",
+    "period_name": "广东省第二期定期开奖",
+    "period_year": 2025,
+    "period_index": 2,
+    "draw_date": "2025-01-24",
+    "invoice_date_from": "unknown",
+    "invoice_date_to": "unknown",
+    "status": "imported",
+    "result_count": 78,
+    "source_url": "",
+    "source_snapshot_url": "440000-371697109e374fd0.html",
+    "import_batch_id": "public_gd_gd-2025-01-24"
+  },
+  {
+    "region_code": "440000",
+    "period": "gd-2025-03-31",
+    "period_name": "广东省第三期定期开奖",
+    "period_year": 2025,
+    "period_index": 3,
+    "draw_date": "2025-03-31",
+    "invoice_date_from": "unknown",
+    "invoice_date_to": "unknown",
+    "status": "imported",
+    "result_count": 70,
+    "source_url": "https://guangdong.chinatax.gov.cn/gdsw/tzgg/2025-03/31/content_17245d095e6340efab591ca6cbef2036.shtml",
+    "source_snapshot_url": "440000-5cd6206266ec431d.html",
+    "import_batch_id": "public_gd_gd-2025-03-31"
+  },
+  {
+    "region_code": "310000",
+    "period": "sh-2020-06-05",
+    "period_name": "上海市2020年第1期第二次开奖",
+    "period_year": 2020,
+    "period_index": 1,
+    "draw_date": "2020-06-05",
+    "invoice_date_from": "unknown",
+    "invoice_date_to": "unknown",
+    "status": "imported",
+    "result_count": 100,
+    "source_url": "https://shanghai.chinatax.gov.cn/xxgk/tzgg/202006/t454167.html",
+    "source_snapshot_url": "2020年第1期第二次有奖发票开奖活动的发票代码和发票号码.csv",
+    "import_batch_id": "public_sh_sh-2020-06-05"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "adminHealthCheck",
+  "version": "1.0.0",
+  "description": "Deployment health check for seeded lottery data",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

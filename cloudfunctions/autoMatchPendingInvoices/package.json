@@ -1,0 +1,9 @@
+{
+  "name": "autoMatchPendingInvoices",
+  "version": "1.0.0",
+  "description": "将自动批次的中奖号与历史未查询发票匹配，写命中通知",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

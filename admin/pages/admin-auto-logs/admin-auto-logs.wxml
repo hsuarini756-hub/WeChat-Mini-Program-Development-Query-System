@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="header">
+    <text class="title">运行日志</text>
+    <text class="sub">§五.6/7/8 各云函数每次执行的运行记录；问题排查请先看这里</text>
+  </view>
+
+  <view class="filter-row">
+    <picker mode="selector" range="{{fnOptions}}" value="{{fnIndex}}" bindchange="onFnChange">
+      <view class="chip">{{fnOptions[fnIndex]}}</view>
+    </picker>
+    <picker mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onStatusChange">
+      <view class="chip">{{statusOptions[statusIndex]}}</view>
+    </picker>
+    <view class="chip" bindtap="onRefresh">刷新</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{logs}}" wx:key="run_id" class="card">
+      <view class="row">
+        <text class="fn">{{item.function}}</text>
+        <view class="status status-{{item.status}}">{{item.status}}</view>
+      </view>
+      <text class="meta">run_id: {{item.run_id}}</text>
+      <text class="meta">开始：{{item.started_at}}</text>
+      <text class="meta" wx:if="{{item.finished_at}}">结束：{{item.finished_at}}　耗时 {{item.duration_ms_text}} ms</text>
+      <text class="meta warn" wx:if="{{item.error}}">错误：{{item.error}}</text>
+      <view wx:if="{{item.stats}}" class="stats">
+        <text class="stat" wx:if="{{item.stats.scanned !== undefined}}">扫描 {{item.stats.scanned}}</text>
+        <text class="stat" wx:if="{{item.stats.checked !== undefined}}">已检 {{item.stats.checked}}</text>
+        <text class="stat" wx:if="{{item.stats.new_snapshots !== undefined}}">新增快照 {{item.stats.new_snapshots}}</text>
+        <text class="stat" wx:if="{{item.stats.detected_lottery !== undefined}}">识别开奖 {{item.stats.detected_lottery}}</text>
+        <text class="stat" wx:if="{{item.stats.parsed_ok !== undefined}}">解析成功 {{item.stats.parsed_ok}}</text>
+        <text class="stat" wx:if="{{item.stats.parse_failed !== undefined}}">解析失败 {{item.stats.parse_failed}}</text>
+        <text class="stat" wx:if="{{item.stats.errors !== undefined}}">错误 {{item.stats.errors}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{logs.length === 0}}">暂无日志</view>
+  </view>
+</view>

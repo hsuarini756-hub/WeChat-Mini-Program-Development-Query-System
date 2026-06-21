@@ -1,0 +1,9 @@
+{
+  "name": "adminLogin",
+  "version": "1.0.0",
+  "description": "管理员登录（PBKDF2 校验 + 24h token 签发）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.10.0"
+  }
+}

@@ -1,0 +1,68 @@
+<view class="page result-page">
+  <view class="{{resultPanelClass}}">
+    <view class="result-top">
+      <text class="result-badge">{{resultBadge}}</text>
+      <text class="result-title">{{title}}</text>
+      <text class="result-msg">{{message}}</text>
+    </view>
+
+    <view wx:if="{{showSingleResult}}" class="amount-card">
+      <text class="amount-label">💰 中奖金额</text>
+      <text class="amount-value">{{prizeAmountText}}</text>
+    </view>
+
+    <view wx:if="{{isBatch}}" class="batch-card">
+      <view class="batch-total-card">
+        <text class="batch-total-label">{{batchQueriedText}}</text>
+        <text class="batch-total-title">总中奖金额</text>
+        <text class="batch-total-value">{{batchTotalPrizeText}}</text>
+      </view>
+      <text class="batch-summary">{{batchSummaryText}}</text>
+      <view class="batch-list">
+        <view wx:for="{{batchItems}}" wx:key="result_key" class="batch-item">
+          <view class="batch-main">
+            <view class="batch-line">
+              <text class="batch-number">{{item.row_number}}. {{item.invoice_number_text}}</text>
+            </view>
+          </view>
+          <text class="batch-prize">{{item.prize_text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <text class="detail-heading">📅 开奖信息</text>
+      <view class="detail-grid">
+        <view class="detail-item">
+          <text class="field-label">开奖模式</text>
+          <text class="field-value">{{drawModeText}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="field-label">期次</text>
+          <text class="field-value">{{periodName}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="field-label">开奖日期</text>
+          <text class="field-value">{{drawDate}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="field-label">票面日期范围</text>
+          <text class="field-value">{{invoiceDateRange}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button wx:if="{{canSavePrize}}" class="btn-primary save-btn" loading="{{saving}}" bindtap="savePrize">{{saveButtonText}}</button>
+  </view>
+
+  <view class="section row">
+    <button class="btn-line grow" bindtap="goHome">继续查询</button>
+    <button class="btn-plain grow" bindtap="goProfile">记录与台账</button>
+  </view>
+
+  <view class="disclaimer">
+    <text class="notice-title">📌 重要提醒</text>
+    <text class="notice-text">{{disclaimerText}}</text>
+  </view>
+  <view class="data-note">📚 {{dataSourceNote}}</view>
+</view>

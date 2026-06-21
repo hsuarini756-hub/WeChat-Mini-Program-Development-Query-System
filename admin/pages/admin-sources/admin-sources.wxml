@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="header">
+    <text class="title">公开来源管理</text>
+    <text class="sub">§五.4 配置每个自动巡检源；变更会立即影响下次定时任务</text>
+  </view>
+
+  <view class="toolbar">
+    <button class="btn-primary" bindtap="onCreate">+ 新建来源</button>
+    <button class="btn-ghost" bindtap="onRefresh">刷新</button>
+  </view>
+
+  <view class="filter-row">
+    <view class="chip {{filterRegion === '' ? 'chip-on' : ''}}" data-region="" bindtap="onFilterRegion">全部</view>
+    <view class="chip {{filterRegion === '110000' ? 'chip-on' : ''}}" data-region="110000" bindtap="onFilterRegion">北京</view>
+    <view class="chip {{filterRegion === '440300' ? 'chip-on' : ''}}" data-region="440300" bindtap="onFilterRegion">深圳</view>
+    <view class="chip {{filterRegion === '510100' ? 'chip-on' : ''}}" data-region="510100" bindtap="onFilterRegion">成都</view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{filteredSources}}" wx:key="_id" class="card">
+      <view class="row">
+        <text class="card-title">{{item.name}}</text>
+        <view class="badge {{item.enabled_class}}">{{item.enabled_text}}</view>
+      </view>
+      <text class="meta">地区：{{item.region_code_text}}</text>
+      <text class="meta">解析：{{item.parser_type_text}}</text>
+      <text class="meta">频率：{{item.check_frequency_text}}</text>
+      <text class="meta warn" wx:if="{{item.last_error}}">最近错误：{{item.last_error}}</text>
+      <text class="meta">最近成功：{{item.last_success_at_text}}</text>
+      <view class="row mt">
+        <button class="btn-mini" data-id="{{item._id}}" data-action="edit" bindtap="onAction">编辑</button>
+        <button class="btn-mini" data-id="{{item._id}}" data-action="toggle" bindtap="onAction">{{item.toggle_text}}</button>
+        <button class="btn-mini" data-id="{{item._id}}" data-action="trigger" bindtap="onAction">立即巡检</button>
+        <button class="btn-mini danger" data-id="{{item._id}}" data-action="delete" bindtap="onAction">删除</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{filteredSources.length === 0}}">暂无符合条件的来源</view>
+  </view>
+
+  <view class="drawer" wx:if="{{editing}}">
+    <view class="drawer-mask" bindtap="onCancelEdit"></view>
+    <view class="drawer-body">
+      <text class="drawer-title">{{editingTitle}}</text>
+      <view class="form">
+        <text class="lbl">名称</text>
+        <input class="ipt" value="{{editing.name}}" data-key="name" bindinput="onEditInput"/>
+        <text class="lbl">地区编码</text>
+        <input class="ipt" value="{{editing.region_code}}" data-key="region_code" bindinput="onEditInput"/>
+        <text class="lbl">来源 URL</text>
+        <input class="ipt" value="{{editing.source_url}}" data-key="source_url" bindinput="onEditInput"/>
+        <text class="lbl">列表 URL（可空）</text>
+        <input class="ipt" value="{{editing.list_url}}" data-key="list_url" bindinput="onEditInput"/>
+        <text class="lbl">解析器</text>
+        <picker mode="selector" range="{{parserOptions}}" value="{{parserIndex}}" bindchange="onParserChange">
+          <view class="ipt picker">{{currentParser}}</view>
+        </picker>
+        <text class="lbl">频率</text>
+        <picker mode="selector" range="{{freqOptions}}" value="{{freqIndex}}" bindchange="onFreqChange">
+          <view class="ipt picker">{{currentFreq}}</view>
+        </picker>
+        <text class="lbl">复核状态</text>
+        <picker mode="selector" range="{{verifyOptions}}" value="{{verifyIndex}}" bindchange="onVerifyChange">
+          <view class="ipt picker">{{currentVerify}}</view>
+        </picker>
+        <text class="lbl">关键词（逗号分隔）</text>
+        <input class="ipt" value="{{editing.keywordsStr}}" data-key="keywordsStr" bindinput="onEditInput"/>
+        <text class="lbl">排除词（逗号分隔）</text>
+        <input class="ipt" value="{{editing.exclude_keywordsStr}}" data-key="exclude_keywordsStr" bindinput="onEditInput"/>
+        <view class="row mt">
+          <button class="btn-ghost" bindtap="onCancelEdit">取消</button>
+          <button class="btn-primary" bindtap="onSave">保存</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
